@@ -1,0 +1,46 @@
+{
+  "name": "Quebrando Ciclo - Transformação Saudável",
+  "short_name": "Quebrando Ciclo",
+  "description": "App de nutrição, emagrecimento saudável, mudança de mentalidade e transformação de hábitos. Sua nutricionista online gamificada.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFEF9",
+  "theme_color": "#4CAF50",
+  "orientation": "portrait",
+  "scope": "/",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["health", "lifestyle", "food"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Registrar Água",
+      "short_name": "Água",
+      "description": "Registre seu consumo de água",
+      "url": "/?action=water",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Ver Receitas",
+      "short_name": "Receitas",
+      "description": "Explore receitas saudáveis",
+      "url": "/?tab=recipes",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false,
+  "related_applications": []
+}

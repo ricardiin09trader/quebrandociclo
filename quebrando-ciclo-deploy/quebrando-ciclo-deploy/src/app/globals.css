@@ -1,0 +1,423 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  /* Quebrando Ciclo - Cores personalizadas */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  
+  /* Cores customizadas do app */
+  --color-leaf-50: var(--leaf-50);
+  --color-leaf-100: var(--leaf-100);
+  --color-leaf-200: var(--leaf-200);
+  --color-leaf-300: var(--leaf-300);
+  --color-leaf-400: var(--leaf-400);
+  --color-leaf-500: var(--leaf-500);
+  --color-leaf-600: var(--leaf-600);
+  --color-leaf-700: var(--leaf-700);
+  --color-leaf-800: var(--leaf-800);
+  --color-leaf-900: var(--leaf-900);
+  
+  --color-sand-50: var(--sand-50);
+  --color-sand-100: var(--sand-100);
+  --color-sand-200: var(--sand-200);
+  --color-sand-300: var(--sand-300);
+  --color-sand-400: var(--sand-400);
+  --color-sand-500: var(--sand-500);
+  
+  --color-coral-50: var(--coral-50);
+  --color-coral-100: var(--coral-100);
+  --color-coral-200: var(--coral-200);
+  --color-coral-300: var(--coral-300);
+  --color-coral-400: var(--coral-400);
+  --color-coral-500: var(--coral-500);
+  
+  --color-water-50: var(--water-50);
+  --color-water-100: var(--water-100);
+  --color-water-200: var(--water-200);
+  --color-water-300: var(--water-300);
+  --color-water-400: var(--water-400);
+  --color-water-500: var(--water-500);
+  
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+}
+
+:root {
+  --radius: 1rem;
+  
+  /* Tema claro - Quebrando Ciclo */
+  --background: #FFFEF9;
+  --foreground: #2D3B2D;
+  
+  --card: #FFFFFF;
+  --card-foreground: #2D3B2D;
+  
+  --popover: #FFFFFF;
+  --popover-foreground: #2D3B2D;
+  
+  /* Verde natural como primary */
+  --primary: #4CAF50;
+  --primary-foreground: #FFFFFF;
+  
+  --secondary: #F5F2EB;
+  --secondary-foreground: #2D3B2D;
+  
+  --muted: #F5F2EB;
+  --muted-foreground: #6B7B6B;
+  
+  /* Accent com tom laranja saudável */
+  --accent: #FFF3E0;
+  --accent-foreground: #E65100;
+  
+  --destructive: #EF5350;
+  
+  --border: #E8E5DE;
+  --input: #E8E5DE;
+  --ring: #4CAF50;
+  
+  /* Verdes folha - Escala completa */
+  --leaf-50: #F1F8E9;
+  --leaf-100: #DCEDC8;
+  --leaf-200: #C5E1A5;
+  --leaf-300: #AED581;
+  --leaf-400: #9CCC65;
+  --leaf-500: #4CAF50;
+  --leaf-600: #43A047;
+  --leaf-700: #388E3C;
+  --leaf-800: #2E7D32;
+  --leaf-900: #1B5E20;
+  
+  /* Areia/Bege neutro */
+  --sand-50: #FFFEF9;
+  --sand-100: #FDF8F0;
+  --sand-200: #F5F2EB;
+  --sand-300: #E8E5DE;
+  --sand-400: #D4D0C8;
+  --sand-500: #BDB9B0;
+  
+  /* Coral/Laranja saudável */
+  --coral-50: #FFF8E1;
+  --coral-100: #FFECB3;
+  --coral-200: #FFE082;
+  --coral-300: #FFD54F;
+  --coral-400: #FFCA28;
+  --coral-500: #FFA726;
+  
+  /* Água - Tons de azul claro */
+  --water-50: #E3F2FD;
+  --water-100: #BBDEFB;
+  --water-200: #90CAF9;
+  --water-300: #64B5F6;
+  --water-400: #42A5F5;
+  --water-500: #2196F3;
+  
+  /* Chart colors */
+  --chart-1: #4CAF50;
+  --chart-2: #81C784;
+  --chart-3: #FFA726;
+  --chart-4: #64B5F6;
+  --chart-5: #AED581;
+}
+
+.dark {
+  --background: #1A1F1A;
+  --foreground: #F1F8E9;
+  
+  --card: #242B24;
+  --card-foreground: #F1F8E9;
+  
+  --popover: #242B24;
+  --popover-foreground: #F1F8E9;
+  
+  --primary: #81C784;
+  --primary-foreground: #1A1F1A;
+  
+  --secondary: #2D3530;
+  --secondary-foreground: #F1F8E9;
+  
+  --muted: #2D3530;
+  --muted-foreground: #A4B5A4;
+  
+  --accent: #3D2E1F;
+  --accent-foreground: #FFB74D;
+  
+  --destructive: #EF5350;
+  
+  --border: #3D4A3D;
+  --input: #3D4A3D;
+  --ring: #81C784;
+  
+  /* Chart colors dark */
+  --chart-1: #81C784;
+  --chart-2: #AED581;
+  --chart-3: #FFB74D;
+  --chart-4: #64B5F6;
+  --chart-5: #C5E1A5;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Estilo iOS para inputs */
+  input, textarea, select {
+    @apply rounded-xl;
+  }
+  
+  /* Scrollbar personalizada */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-leaf-300 dark:bg-leaf-700 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-leaf-400 dark:bg-leaf-600;
+  }
+}
+
+@layer utilities {
+  /* Animações suaves estilo iOS */
+  .animate-in {
+    animation: animate-in 0.3s ease-out;
+  }
+  
+  @keyframes animate-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-scale-in {
+    animation: scale-in 0.2s ease-out;
+  }
+  
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  .animate-bounce-in {
+    animation: bounce-in 0.5s ease-out;
+  }
+  
+  @keyframes bounce-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+    70% {
+      transform: scale(0.9);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  .animate-confetti {
+    animation: confetti 0.6s ease-out;
+  }
+  
+  @keyframes confetti {
+    0% {
+      transform: scale(0) rotate(0deg);
+    }
+    50% {
+      transform: scale(1.2) rotate(180deg);
+    }
+    100% {
+      transform: scale(1) rotate(360deg);
+    }
+  }
+  
+  .animate-pulse-soft {
+    animation: pulse-soft 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse-soft {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  
+  /* Glass morphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  
+  .dark .glass {
+    background: rgba(36, 43, 36, 0.7);
+  }
+  
+  /* Gradientes do app */
+  .gradient-leaf {
+    background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+  }
+  
+  .gradient-water {
+    background: linear-gradient(135deg, #64B5F6 0%, #42A5F5 100%);
+  }
+  
+  .gradient-sunset {
+    background: linear-gradient(135deg, #FFA726 0%, #FFB74D 100%);
+  }
+  
+  .gradient-sand {
+    background: linear-gradient(180deg, #FFFEF9 0%, #F5F2EB 100%);
+  }
+  
+  /* Text gradient */
+  .text-gradient {
+    background: linear-gradient(135deg, #4CAF50, #81C784);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Safe area para iOS */
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 20px);
+  }
+  
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 20px);
+  }
+  
+  /* Card hover effect */
+  .card-hover {
+    transition: all 0.2s ease;
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px -10px rgba(76, 175, 80, 0.2);
+  }
+  
+  /* Progress bar animation */
+  .progress-animate {
+    transition: width 0.5s ease-out;
+  }
+  
+  /* Ripple effect */
+  .ripple {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .ripple::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+  }
+  
+  .ripple:active::after {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+/* Tipografia */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Focus visible para acessibilidade */
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500 focus-visible:ring-offset-2;
+}

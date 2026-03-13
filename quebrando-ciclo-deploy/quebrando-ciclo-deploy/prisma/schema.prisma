@@ -1,0 +1,383 @@
+// Quebrando Ciclo - Schema do Banco de Dados
+// App de transformação e emagrecimento saudável
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// USUÁRIO E PERFIL
+// ============================================
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String?
+  password      String?
+  image         String?
+  
+  // Dados do perfil
+  weight        Float?   // Peso atual em kg
+  height        Float?   // Altura em cm
+  goalWeight    Float?   // Meta de peso
+  age           Int?
+  objective     String?  // "emagrecer", "manter", "ganhar_massa"
+  
+  // Configurações
+  waterGoal     Int      @default(2000) // Meta de água em ml
+  darkMode      Boolean  @default(false)
+  notifications Boolean  @default(true)
+  
+  // timestamps
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  // Relacionamentos
+  progress      UserProgress?
+  stats         UserStats?
+  dailyChecks   DailyCheck[]
+  weightLogs    WeightLog[]
+  waterIntakes  WaterIntake[]
+  favorites     Favorite[]
+  achievements  UserAchievement[]
+  
+  @@map("users")
+}
+
+// ============================================
+// PROGRESSO DO USUÁRIO
+// ============================================
+
+model UserProgress {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Progresso nas fases (1-5)
+  currentPhase    Int      @default(1)
+  
+  // Fase 1: Mentalidade
+  phase1Progress  Int      @default(0)  // 0-100
+  phase1Completed Boolean  @default(false)
+  mentalityLessons Json?   // Lições completadas
+  
+  // Fase 2: Hidratação
+  phase2Progress  Int      @default(0)
+  phase2Completed Boolean  @default(false)
+  
+  // Fase 3: Plano Alimentar
+  phase3Progress  Int      @default(0)
+  phase3Completed Boolean  @default(false)
+  
+  // Fase 4: Receitas
+  phase4Progress  Int      @default(0)
+  phase4Completed Boolean  @default(false)
+  recipesViewed   Int      @default(0)
+  
+  // Fase 5: Sucos Detox
+  phase5Progress  Int      @default(0)
+  phase5Completed Boolean  @default(false)
+  juicesViewed    Int      @default(0)
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@map("user_progress")
+}
+
+// ============================================
+// ESTATÍSTICAS E GAMIFICAÇÃO
+// ============================================
+
+model UserStats {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // XP e Níveis
+  totalXP         Int      @default(0)
+  level           Int      @default(1)
+  xpToNextLevel   Int      @default(100)
+  
+  // Sequência (streak)
+  currentStreak   Int      @default(0)
+  longestStreak   Int      @default(0)
+  lastActiveDate  DateTime?
+  
+  // Conquistas
+  totalAchievements Int    @default(0)
+  
+  // Estatísticas gerais
+  totalDaysActive Int      @default(0)
+  totalWaterGlasses Int    @default(0)
+  totalMealsFollowed Int   @default(0)
+  totalRecipesTried Int    @default(0)
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@map("user_stats")
+}
+
+// ============================================
+// CHECK DIÁRIO
+// ============================================
+
+model DailyCheck {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  date            DateTime @default(now())
+  
+  // Tarefas diárias
+  waterCompleted  Boolean  @default(false)
+  waterGlasses    Int      @default(0)
+  mealBreakfast   Boolean  @default(false)
+  mealLunch       Boolean  @default(false)
+  mealSnack       Boolean  @default(false)
+  mealDinner      Boolean  @default(false)
+  mealCeia        Boolean  @default(false)
+  contentRead     Boolean  @default(false)
+  exerciseDone    Boolean  @default(false)
+  
+  // XP ganho no dia
+  xpEarned        Int      @default(0)
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@unique([userId, date])
+  @@map("daily_checks")
+}
+
+// ============================================
+// REGISTRO DE PESO
+// ============================================
+
+model WeightLog {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  weight      Float
+  date        DateTime @default(now())
+  notes       String?
+  
+  createdAt   DateTime @default(now())
+  
+  @@map("weight_logs")
+}
+
+// ============================================
+// CONSUMO DE ÁGUA
+// ============================================
+
+model WaterIntake {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  date        DateTime @default(now())
+  amountMl    Int      // Quantidade em ml
+  glasses     Int      // Número de copos (250ml cada)
+  
+  createdAt   DateTime @default(now())
+  
+  @@unique([userId, date])
+  @@map("water_intakes")
+}
+
+// ============================================
+// RECEITAS
+// ============================================
+
+model Recipe {
+  id              String   @id @default(cuid())
+  
+  // Informações básicas
+  name            String
+  description     String
+  category        String   // "cafe_salgado", "cafe_doce", "principal", "lanche_doce", "lanche_salgado", "vegetariana", "proteina", "sopa"
+  calories        Int
+  protein         Float?   // gramas
+  carbs           Float?
+  fat             Float?
+  fiber           Float?
+  
+  // Conteúdo
+  ingredients     String   // JSON array
+  instructions    String   // JSON array
+  prepTime        Int?     // minutos
+  servings        Int      @default(1)
+  
+  // Imagem
+  imageUrl        String?
+  imagePrompt     String?
+  
+  // Tags e filtros
+  tags            String?  // JSON array
+  difficulty      String   @default("facil") // "facil", "medio", "dificil"
+  
+  // Popularidade
+  timesFavorited  Int      @default(0)
+  timesAdded      Int      @default(0)
+  
+  // Fase relacionada
+  phase           Int      @default(4)
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Relacionamentos
+  favorites       Favorite[]
+  
+  @@map("recipes")
+}
+
+// ============================================
+// SUCOS DETOX
+// ============================================
+
+model Juice {
+  id              String   @id @default(cuid())
+  
+  // Informações básicas
+  name            String
+  description     String
+  benefits        String   // JSON array de benefícios
+  
+  // Conteúdo
+  ingredients     String   // JSON array
+  instructions    String   // JSON array
+  prepTime        Int?     // minutos
+  
+  // Imagem
+  imageUrl        String?
+  imagePrompt     String?
+  
+  // Tags
+  tags            String?  // JSON array
+  
+  // Popularidade
+  timesFavorited  Int      @default(0)
+  
+  // Fase relacionada
+  phase           Int      @default(5)
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Relacionamentos
+  favorites       Favorite[]
+  
+  @@map("juices")
+}
+
+// ============================================
+// FAVORITOS
+// ============================================
+
+model Favorite {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Pode ser receita ou suco
+  recipeId    String?
+  recipe      Recipe?  @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  juiceId     String?
+  juice       Juice?   @relation(fields: [juiceId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime @default(now())
+  
+  @@unique([userId, recipeId, juiceId])
+  @@map("favorites")
+}
+
+// ============================================
+// CONQUISTAS
+// ============================================
+
+model Achievement {
+  id              String   @id @default(cuid())
+  
+  name            String
+  description     String
+  icon            String   // Emoji
+  category        String   // "mentalidade", "hidratacao", "alimentacao", "receitas", "geral"
+  
+  // Requisitos
+  requirementType String   // "xp", "streak", "recipes", "water", "meals"
+  requirementValue Int
+  
+  // XP bônus
+  xpReward        Int      @default(50)
+  
+  createdAt       DateTime @default(now())
+  
+  // Relacionamentos
+  userAchievements UserAchievement[]
+  
+  @@map("achievements")
+}
+
+model UserAchievement {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievementId   String
+  achievement     Achievement @relation(fields: [achievementId], references: [id])
+  
+  unlockedAt      DateTime @default(now())
+  
+  @@unique([userId, achievementId])
+  @@map("user_achievements")
+}
+
+// ============================================
+// FRASES MOTIVACIONAIS
+// ============================================
+
+model MotivationalQuote {
+  id              String   @id @default(cuid())
+  quote           String
+  author          String?
+  category        String   // "geral", "mentalidade", "alimentacao", "exercicio"
+  
+  createdAt       DateTime @default(now())
+  
+  @@map("motivational_quotes")
+}
+
+// ============================================
+// CONTEÚDO DAS FASES
+// ============================================
+
+model PhaseContent {
+  id              String   @id @default(cuid())
+  phase           Int      // 1-5
+  order           Int      // Ordem dentro da fase
+  
+  title           String
+  content         String   // Markdown
+  type            String   // "lesson", "exercise", "quiz"
+  
+  // Exercício prático
+  exerciseTitle   String?
+  exerciseDescription String?
+  
+  // XP para completar
+  xpReward        Int      @default(10)
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@unique([phase, order])
+  @@map("phase_contents")
+}
